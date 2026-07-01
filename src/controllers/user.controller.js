@@ -29,7 +29,7 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new APIError(400, "All fiels are required")
     }
 
-    const existedUser = User.findOne({
+    const existedUser =await User.findOne({
         $or: [{ username }, { email }]
     })
 
@@ -57,9 +57,9 @@ const registerUser = asyncHandler(async (req, res) => {
         coverImage: coverImage?.url || "",
         email,
         password,
-        username: username.toLowercase()
+        username: username.toLowerCase()
     })
-    const createduser = await User.findById(user._id).select(
+    const createdUser = await User.findById(user._id).select(
         "-password -refreshToken"
     )
     if (!createdUser) {

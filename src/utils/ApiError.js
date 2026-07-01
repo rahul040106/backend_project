@@ -2,7 +2,7 @@ class APIError extends Error {
     constructor(
         statusCode,
         message = "Somthing went wrong",
-        error = [],
+        errors = [],
         stack = ""
     ){
         super(message)
@@ -20,6 +20,4 @@ class APIError extends Error {
     }
 
 }
-
-
 export {APIError}
