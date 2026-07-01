@@ -7,4 +7,5 @@ class ApiResponse {
     }
 }
 
+export {ApiResponse}
 // statusCode are defined by standards
